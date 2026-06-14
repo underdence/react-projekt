@@ -1,0 +1,42 @@
+@use "../abstracts/variables.scss" as *;
+
+.transactions-list {
+    margin-top: 1rem !important;
+
+    .transaction {
+        &__amount {
+            height: 100%;
+            display: flex;
+            align-items: center;
+
+            &-btns {
+                display: flex;
+                flex-direction: grid;
+                justify-content: center;
+                border-left: 1px solid $border;
+                margin-left: 1rem;
+
+                &--button {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 100%;
+                    padding: 1rem;
+                    border: none;
+                    font-size: 1.8rem;
+                    margin-left: 1rem;
+                    color: $bg-primary;
+                }
+
+                &--edit {
+                    background-color: $success;
+                }
+
+                &--delete {
+                    background-color: $warning;
+                }
+            }
+        }
+    }
+
+}

@@ -43,6 +43,17 @@ export function useTransactions(selectedMonth) {
       )
     );
   };
+
+  const updateTransaction = (id, updatedTransaction) => {
+  setTransactions(
+    transactions.map((transaction) =>
+      transaction.id === id
+        ? { ...transaction, ...updatedTransaction }
+        : transaction
+    )
+  );
+};
+
   const totalIncome = filteredTransactions
   .filter((transaction) => transaction.type === "income")
   .reduce((sum, transaction) => sum + transaction.amount, 0);
@@ -81,5 +92,6 @@ const balance = totalIncome - totalExpenses;
     balance,
     categoryTotals,
     filteredTransactions,
+    updateTransaction,
   };
 }

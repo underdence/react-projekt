@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { MdArrowBackIos } from "react-icons/md";
 
-function Modal({ isOpen, onClose, children }) {
+function Modal({ isOpen, onClose, children, isEditing }) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -22,7 +22,9 @@ function Modal({ isOpen, onClose, children }) {
         <button className='modal__close' onClick={onClose}>
           <MdArrowBackIos className='modal__close-icon' />
         </button>
-        <h2 className='modal__title'>Dodaj transakcje</h2>
+        <h2 className='modal__title'>
+          {isEditing ? "Edytuj transakcję" : "Dodaj transakcję"}
+        </h2>
         {children}
       </div>
     </div>

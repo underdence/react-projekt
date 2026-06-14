@@ -1,0 +1,9 @@
+@use "../abstracts/variables.scss" as *;
+
+.statistics {
+    .chart-card {
+        h2 {
+            margin-bottom: 1rem;
+        }
+    }
+}

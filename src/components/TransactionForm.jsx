@@ -2,6 +2,7 @@ import Select from "react-select";
 import { iconMap } from "../data/iconMap";
 import { MdArrowUpward } from "react-icons/md";
 import { MdArrowDownward } from "react-icons/md";
+import { useEffect, useMemo } from "react";
 
 function TransactionForm({
   title,
@@ -16,13 +17,28 @@ function TransactionForm({
   setDate,
   addTransaction,
   categories,
+  isEditing,
 }) {
-  const categoryOptions = categories.map((categoryItem) => ({
+  const filteredCategories = useMemo(() => {
+    return categories.filter((item) => item.type === type);
+  }, [categories, type]);
+
+  const categoryOptions = filteredCategories.map((categoryItem) => ({
     value: categoryItem.name,
     label: categoryItem.name,
     icon: categoryItem.icon,
     color: categoryItem.color,
   }));
+
+  useEffect(() => {
+    const categoryExists = filteredCategories.some(
+      (item) => item.name === category,
+    );
+
+    if (!categoryExists && filteredCategories[0]) {
+      setCategory(filteredCategories[0].name);
+    }
+  }, [type, filteredCategories, category, setCategory]);
 
   const selectStyles = {
     control: (base, state) => ({
@@ -55,6 +71,11 @@ function TransactionForm({
       borderRadius: "12px",
       overflow: "hidden",
       zIndex: 9999,
+    }),
+
+    menuList: (base) => ({
+      ...base,
+      maxHeight: "168px",
     }),
 
     singleValue: (base) => ({
@@ -148,7 +169,7 @@ function TransactionForm({
       />
 
       <button onClick={addTransaction} className='form__submit'>
-        Dodaj transakcję
+        {isEditing ? "Zapisz zmiany" : "Dodaj transakcję"}
       </button>
     </div>
   );

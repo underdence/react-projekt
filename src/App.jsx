@@ -1,24 +1,17 @@
-import { useState } from "react";
-import "./assets/styles/main.scss";
-import TransactionCard from "./components/TransactionCard";
-import TransactionForm from "./components/TransactionForm";
-import CategoryPieChart from "./components/CategoryPieChart";
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
 import Navigation from "./components/Navigation";
 import Header from "./components/Header";
+import Modal from "./components/Modal";
+import TransactionForm from "./components/TransactionForm";
 import { useTransactions } from "./hooks/useTransactions";
 import { useCategories } from "./hooks/useCategories";
-import SummaryCards from "./components/SummaryCards";
-import Modal from "./components/modal";
-// import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
+import Transactions from "./pages/Transactions";
+import Categories from "./pages/Categories";
+import Statistics from "./pages/Statistics";
 
 function App() {
-  // <Routes>
-  //   <Route path='/' element={<Dashboard />} />
-  //   <Route path='/transactions' element={<Transactions />} />
-  //   <Route path='/statistics' element={<Statistics />} />
-  //   <Route path='/categories' element={<Categories />} />
-  // </Routes>;
-
   const [selectedMonth, setSelectedMonth] = useState(
     new Date().toISOString().slice(0, 7),
   );
@@ -30,9 +23,12 @@ function App() {
     balance,
     totalExpenses,
     totalIncome,
+    deleteTransaction,
+    updateTransaction,
+    transactions,
   } = useTransactions(selectedMonth);
 
-  const { categories } = useCategories();
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   const handleAddTransaction = () => {
     if (!title || !amount) return;
@@ -48,16 +44,13 @@ function App() {
     setIsFormOpen(false);
   };
 
+  const { categories } = useCategories();
+
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
   const [category, setCategory] = useState("Inne");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
-  const [isFormOpen, setIsFormOpen] = useState(false);
-
-  const latestTransactions = [...filteredTransactions]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 5);
 
   return (
     <div className='app'>
@@ -65,13 +58,46 @@ function App() {
         selectedMonth={selectedMonth}
         setSelectedMonth={setSelectedMonth}
       />
-
-      <SummaryCards
-        balance={balance}
-        totalIncome={totalIncome}
-        totalExpenses={totalExpenses}
-      />
-
+      <Routes>
+        <Route
+          path='/'
+          element={
+            <Dashboard
+              filteredTransactions={filteredTransactions}
+              categoryTotals={categoryTotals}
+              balance={balance}
+              totalExpenses={totalExpenses}
+              totalIncome={totalIncome}
+              categories={categories}
+            />
+          }
+        />
+        <Route
+          path='/transactions'
+          element={
+            <Transactions
+              filteredTransactions={filteredTransactions}
+              categories={categories}
+              deleteTransaction={deleteTransaction}
+              updateTransaction={updateTransaction}
+            />
+          }
+        />
+        <Route path='/categories' element={<Categories />} />
+        <Route
+          path='/statistics'
+          element={
+            <Statistics
+              filteredTransactions={filteredTransactions}
+              totalIncome={totalIncome}
+              totalExpenses={totalExpenses}
+              transactions={transactions}
+              selectedMonth={selectedMonth}
+              categoryTotals={categoryTotals}
+            />
+          }
+        />
+      </Routes>
       <Modal isOpen={isFormOpen} onClose={() => setIsFormOpen(false)}>
         <TransactionForm
           title={title}
@@ -88,23 +114,7 @@ function App() {
           addTransaction={handleAddTransaction}
         />
       </Modal>
-
-      <div className='transactions'>
-        <h2 className='transactions-title'>Ostatnie transakcje</h2>
-        {latestTransactions.length === 0 ? (
-          <p>Brak transakcji w tym miesiącu.</p>
-        ) : (
-          latestTransactions.map((transaction) => (
-            <TransactionCard key={transaction.id} transaction={transaction} />
-          ))
-        )}
-      </div>
-      <CategoryPieChart data={categoryTotals} />
-      <Navigation
-        openModal={() => {
-          setIsFormOpen(true);
-        }}
-      />
+      <Navigation openModal={() => setIsFormOpen(true)} />
     </div>
   );
 }

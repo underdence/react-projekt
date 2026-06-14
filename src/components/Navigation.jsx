@@ -12,18 +12,19 @@ function Navigation({ openModal }) {
         <MdOutlineHome className='nav__btn-icon' />
         <p className='nav__btn-title'>Dashboard</p>
       </NavLink>
-      <NavLink to='/Statistics' className='nav__btn'>
+      <NavLink to='/statistics' className='nav__btn'>
         <MdOutlineStackedLineChart className='nav__btn-icon' />
         <p className='nav__btn-title'>Statystyki</p>
       </NavLink>
       <button className='nav__add nav__btn' onClick={openModal}>
         <MdAddCircle className='nav__add-icon' />
+        <p className='nav__btn-desktop'>Dodaj transakcje</p>
       </button>
-      <NavLink to='/Transactions' className='nav__btn'>
+      <NavLink to='/transactions' className='nav__btn'>
         <MdOutlineReceipt className='nav__btn-icon' />
         <p className='nav__btn-title'>Transakcje</p>
       </NavLink>
-      <NavLink to='/Categories' className='nav__btn'>
+      <NavLink to='/categories' className='nav__btn'>
         <MdOutlineCategory className='nav__btn-icon' />
         <p className='nav__btn-title'>Kategorie</p>
       </NavLink>

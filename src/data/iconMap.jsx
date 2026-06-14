@@ -6,6 +6,10 @@ import {
   MdLocalHospital,
   MdSchool,
   MdMoreHoriz,
+  MdAttachMoney,
+  MdVolunteerActivism,
+  MdSell,
+  MdUTurnLeft,
 } from "react-icons/md";
 
 export const iconMap = {
@@ -16,4 +20,8 @@ export const iconMap = {
   health: MdLocalHospital,
   school: MdSchool,
   other: MdMoreHoriz,
+  salary: MdAttachMoney,
+  bonus: MdVolunteerActivism,
+  sales: MdSell,
+  refund: MdUTurnLeft,
 };

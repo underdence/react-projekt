@@ -1,30 +1,26 @@
-import {
-  MdRestaurant,
-  MdDirectionsCar,
-  MdHome,
-  MdMovie,
-  MdLocalHospital,
-  MdSchool,
-  MdMoreHoriz,
-} from "react-icons/md";
+import { iconMap } from "../data/iconMap";
+import { MdDelete } from "react-icons/md";
+import { MdEdit } from "react-icons/md";
 
-const categoryIcons = {
-  Jedzenie: MdRestaurant,
-  Transport: MdDirectionsCar,
-  Mieszkanie: MdHome,
-  Rozrywka: MdMovie,
-  Zdrowie: MdLocalHospital,
-  Edukacja: MdSchool,
-  Inne: MdMoreHoriz,
-};
+function TransactionCard({
+  transaction,
+  categories = [],
+  showActions,
+  deleteTransaction,
+  onEditTransaction,
+}) {
+  const categoryData = categories.find(
+    (category) => category.name === transaction.category,
+  );
 
-function TransactionCard({ transaction }) {
-  const Icon = categoryIcons[transaction.category] || MdMoreHoriz;
+  const Icon = iconMap[categoryData?.icon] || iconMap.other;
+  const color = categoryData?.color || "#64748b";
 
   return (
     <div className='transaction'>
       <div
         className={`transaction__icon transaction__icon--${transaction.category}`}
+        style={{ backgroundColor: `${color}` }}
       >
         <Icon />
       </div>
@@ -40,6 +36,22 @@ function TransactionCard({ transaction }) {
           {transaction.type === "income" ? "+" : "-"}
           {transaction.amount} zł
         </span>
+        {showActions ? (
+          <div className='transaction__amount-btns'>
+            <button
+              className='transaction__amount-btns--button transaction__amount-btns--edit'
+              onClick={() => onEditTransaction(transaction)}
+            >
+              <MdEdit />
+            </button>
+            <button
+              className='transaction__amount-btns--button transaction__amount-btns--delete'
+              onClick={() => deleteTransaction(transaction.id)}
+            >
+              <MdDelete />
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );
